@@ -64,8 +64,10 @@ git clone https://github.com/cmput412/run_robot_parking
 It's very useful to get familiar with smach, as this system uses it extensively. A tutorial can be found at: http://wiki.ros.org/smach/Tutorials
 
 # Execution
+## Mapping
 Before you run the system, it's important to create a map of the where the robot will be operating. Detailed steps can be found in chapters 9 and 10 of Programming Robots with ROS. PDF at: http://marte.aslab.upm.es/redmine/files/dmsf/p_drone-testbed/170324115730_268_Quigley_-_Programming_Robots_with_ROS.pdf
 
+## Nodes
 First connect your computer to your turtlebot base. Two cameras are needed for this system: one depth-capable camera (similar to a kinect sensor) and a regular RGB usb camera. The the nodes to bring up in order are:
 
 ```
@@ -88,7 +90,11 @@ roslaunch marker_track.launch
 roslaunch acml_demo.launch
 ```
 
-Finally, cd into the /src directory and run 
+Finally, cd into the /src directory and execute
 ```
+chmod u+x run_robot_parking_sm.py
 ./run_robot_parking_sm.py
 ```
+#Course
+
+
