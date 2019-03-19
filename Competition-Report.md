@@ -87,3 +87,8 @@ roslaunch marker_track.launch
 ```
 roslaunch acml_demo.launch
 ```
+
+Finally, cd into the /src directory and run 
+```
+./run_robot_parking_sm.py
+```
