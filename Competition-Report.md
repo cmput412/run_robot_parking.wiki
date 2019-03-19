@@ -1,4 +1,4 @@
-#Purpose and Prerequisites
+# Purpose and Prerequisites
 ## Purpose
 The purpose of this system is to follow a line on the ground while performing various computer vision tasks at designated spots along the course. These tasks include object counting, colour recognition and shape detection. Additionally, there is a "parking lot" at which the robot must park within three designated spots, denoted by an AR tag, a shape and a predetermined spot. This Robot system is an extension of an earlier system at https://github.com/cmput412/Run_Robot_Run
 
@@ -49,11 +49,41 @@ Additionally, our system makes use of AR tag tracking which can be installed wit
 sudo apt-get install ros-kinetic-ar-track-alvar
 ```
 
-And 
+And to install the mapping tool run
 
-Lastly, you'll need to clone and this directory. 
 ```
-git clone https://github.com/cmput412/Run_Robot_Run.git
+sudo apt-get install ros-kinetic-gmapping
+```
+
+
+Lastly, you'll need to clone and this directory into a catkin workspace.
+```
+git clone https://github.com/cmput412/run_robot_parking
 ```
 
 It's very useful to get familiar with smach, as this system uses it extensively. A tutorial can be found at: http://wiki.ros.org/smach/Tutorials
+
+# Execution
+Before you run the system, it's important to create a map of the where the robot will be operating. Detailed steps can be found in chapters 9 and 10 of Programming Robots with ROS. PDF at: http://marte.aslab.upm.es/redmine/files/dmsf/p_drone-testbed/170324115730_268_Quigley_-_Programming_Robots_with_ROS.pdf
+
+First connect your computer to your turtlebot base. Two cameras are needed for this system: one depth-capable camera (similar to a kinect sensor) and a regular RGB usb camera. The the nodes to bring up in order are:
+
+```
+roscore
+```
+```
+roslaunch turtlebot_bringup minimal.launch
+```
+```
+roslaunch turtlebot_bringup 3dsensor.launch
+```
+then cd into the launch directory of this package
+```
+roslaunch usb.launch
+```
+```
+roslaunch marker_track.launch
+```
+```
+roslaunch acml_demo.launch
+```
