@@ -201,7 +201,7 @@ Pseudo code:
 ```
 Waypoint(goal): # goal is name of goal and the coordinates
     if this is the first time function is called:
-        localizeOnMap
+        localizeOnMap() 
 
     goToGoal(goal)
     if goal == predetermined:
@@ -224,3 +224,5 @@ Waypoint(goal): # goal is name of goal and the coordinates
         return 'success' #go to next waypoint
 ```
 The shape detector call back is exactly the same as described above. The AR tag call back is very straight forward. All it does is wait for an ar_pose_marker message, check if that message says a tag is found and if a tag is visible, flash the corresponding light. 
+
+The last thing to note is that we use two cameras for our system. One is used exclusively for line following and is mounted such that it points down at the line. The other camera is an Asus Xtion Pro looking straight forward. This camera is the one responsible for ar tag tracking and shape detection. The mapping also needs a forward facing camera
