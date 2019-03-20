@@ -119,7 +119,15 @@ There are three different sub-locations at location 3. Each has a red shape prin
 
 If the shape matches the previous green shape, a beep is sounded. If not, the robot will continue it's search
 
-More detail on the inner workings of our system here:
-https://github.com/cmput412/Run_Robot_Run/wiki/Concepts-and-Code 
+### Location 4
+
+Location 4 contains 8 different parking spots. This robot system will park at three of them: one denoted by an AR tag, one denoted by the shape seen in location 2 and one predetermined prior to run. The robot does a linear search for these three spots, and when they are found, a light signal is given: green for AR tag, orange for shape and red for the unmarked (predetermined spot). Once all three have been found, the robot exits and continues the course.
+
+Example of AR tags:
+![artags](https://user-images.githubusercontent.com/35321012/54700284-5468a600-4af8-11e9-82c2-c6a274554bf8.png)
+
+More detail on the inner workings of our system below.
+
+#Code and Concepts
 
 
