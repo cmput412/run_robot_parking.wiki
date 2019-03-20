@@ -98,7 +98,8 @@ chmod u+x run_robot_parking_sm.py
 ## Course
 The robot will now run, provided it's on an appropriate course. The robot is current programmed to run the following:
 
-![Capture](https://user-images.githubusercontent.com/35321012/54699773-4bc3a000-4af7-11e9-8740-ec82c38670a1.PNG)
+![Capture](https://user-images.githubusercontent.com/35321012/54699883-7d3c6b80-4af7-11e9-9f91-276e61b1e12d.PNG)
+
 
 ### Location 1
 Here the robot will do a blob analysis to deter the number of pillars it sees and then give a number of beeps to indicate how many pillars there are.
