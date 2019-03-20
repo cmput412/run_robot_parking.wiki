@@ -197,3 +197,30 @@ approx = cv2.approxPolyDP(c, .04 * peri, True)
 
 The Waypoint state's responsibility is to go to the given waypoint and check for the three things that could be there (AR tag, shape or unmarked) and give the signal that one of these are found.
 
+Pseudo code:
+```
+Waypoint(goal): # goal is name of goal and the coordinates
+    if this is the first time function is called:
+        localizeOnMap
+
+    goToGoal(goal)
+    if goal == predetermined:
+        showGreenLight()
+        return 'success' # go to the next Waypoint
+   
+    sleep(2) # to allow time for AR tag and Shape detector callbacks
+    if shape is found:
+        showRedLight()
+        return 'success' # go to the next Waypoint
+
+    else if AR_tag is found:
+        showRedLight()
+        return 'success' # go to the next Waypoint
+
+    else if goal == 'exit': # last waypoint
+         return 'Line' # return to line following
+
+    else:
+        return 'success' #go to next waypoint
+```
+The shape detector call back is exactly the same as described above. The AR tag call back is very straight forward. All it does is wait for an ar_pose_marker message, check if that message says a tag is found and if a tag is visible, flash the corresponding light. 
