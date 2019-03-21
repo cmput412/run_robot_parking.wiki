@@ -131,7 +131,7 @@ More detail on the inner workings of our system below.
 # Code and Concepts
 
 ## Overview
-Click here to see the robot in action: https://www.youtube.com/watch?v=ejevCT7rLTc&app=desktop
+Click here to see the robot in action: https://www.youtube.com/watch?v=unVOzoaXyeM&feature=youtu.be
 
 Our system is summarized by the following state diagram:
 ![state_machine](https://user-images.githubusercontent.com/35321012/54700447-a6113080-4af8-11e9-9155-47f4e46fd821.png)
